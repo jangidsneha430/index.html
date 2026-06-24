@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handmade Gift Hampers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Global Variables & Resets --- */
+        :root {
+            --primary-pink: #df8a8a;
+            --light-pink-bg: #fff5f5;
+            --dark-text: #4a3e3d;
+            --light-text: #706261;
+            --white: #ffffff;
+            --border-color: #f3e1e1;
+            --serif-font: 'Playfair Display', serif;
+            --sans-font: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--sans-font);
+            color: var(--dark-text);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- Top Notification Bar --- */
+        .top-bar {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 6%;
+            font-size: 13px;
+            color: var(--light-text);
+        }
+
+        .top-contact span {
+            margin-left: 20px;
+        }
+
+        .top-bar i {
+            color: var(--primary-pink);
+            margin-right: 5px;
+        }
+
+        /* --- Navigation Header --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 6%;
+            background-color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .logo h2 {
+            font-family: var(--serif-font);
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-pink);
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        .logo p {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-align: center;
+            color: var(--light-text);
+            margin-top: 2px;
+        }
+
+        .nav-links a {
+            margin: 0 18px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--dark-text);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-pink);
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            font-size: 18px;
+            color: var(--dark-text);
+            cursor: pointer;
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: var(--primary-pink);
+            color: var(--white);
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            display: flex;
+            align-items: center;
+            background-color: var(--light-pink-bg);
+            padding: 40px 0 40px 6%;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-right: 30px;
+        }
+
+        .serif-title {
+            font-family: var(--serif-font);
+            font-size: 46px;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .hero-content p {
+            font-size: 16px;
+            color: var(--light-text);
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-pink);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #cc7878;
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--dark-text);
+            color: var(--dark-text);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--dark-text);
+            color: var(--white);
+        }
+
+        .hero-image {
+            flex: 1.2;
+            height: 480px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-top-left-radius: 200px;
+            border-bottom-left-radius: 200px;
+        }
+
+        /* --- Global Section Utilities --- */
+        .section-container {
+            padding: 60px 6%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: var(--serif-font);
+            font-size: 28px;
+            margin-bottom: 40px;
+            position: relative;
+            color: var(--dark-text);
+        }
+
+        /* --- Shop By Occasion --- */
+        .occasion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .occasion-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .circle-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--white);
+            box-shadow: 0 4px 15px rgba(223, 138, 138, 0.2);
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .circle-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .occasion-item:hover .circle-img {
+            transform: scale(1.05);
+        }
+
+        .occasion-item h3 {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* --- Featured Hampers --- */
+        .featured-section {
+            background-color: #fdfaf9;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px 15px;
+        }
+
+        .product-info h3 {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .product-info .price {
+            font-weight: 600;
+            color: var(--dark-text);
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            background-color: var(--primary-pink);
+            color: var(--white);
+            border: none;
+            padding: 10px 0;
+            font-family: var(--sans-font);
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #cc7878;
+        }
+
+        /* --- About Us Section --- */
+        .about-section {
+            display: flex;
+            align-items: center;
+            padding: 60px 6%;
+            background-color: var(--light-pink-bg);
+            gap: 50px;
+        }
+
+        .about-image {
+            flex: 1;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .about-content {
+            flex: 1.2;
+        }
+
+        .about-title {
+            font-family: var(--serif-font);
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .about-title span {
+            color: var(--primary-pink);
+            font-size: 18px;
+        }
+
+        .about-content p {
+            color: var(--light-text);
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .read-more-btn {
+            background-color: var(--primary-pink);
+            color: var(--white);
+            padding: 10px 22px;
+            font-size: 13px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 35px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 25px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .feature-item i {
+            font-size: 18px;
+            color: var(--primary-pink);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #fcedeb;
+            padding: 50px 6% 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 40px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 40px;
+        }
+
+        .brand-col h2 {
+            font-family: var(--serif-font);
+            color: var(--primary-pink);
+        }
+
+        .brand-col .sub-logo {
+            font-size: 9px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .footer-desc {
+            font-size: 13px;
+            color: var(--light-text);
+            margin-bottom: 20px;
+        }
+
+        .social-icons a {
+            font-size: 18px;
+            margin-right: 15px;
+            color: var(--dark-text);
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-pink);
+        }
+
+        .footer-col h3 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            font-size: 13px;
+            color: var(--light-text);
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary-pink);
+        }
+
+        .footer-col p {
+            font-size: 13px;
+            color: var(--light-text);
+            margin-bottom: 12px;
+        }
+
+        .footer-col p i {
+            color: var(--primary-pink);
+            margin-right: 8px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 20px;
+            font-size: 12px;
+            color: var(--light-text);
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 992px) {
+            .hero-section {
+                flex-direction: column;
+                padding-right: 6%;
+                text-align: center;
+            }
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-image {
+                width: 100%;
+                height: 350px;
+            }
+            .hero-image img {
+                border-radius: 20px;
+            }
+            .about-section {
+                flex-direction: column;
+            }
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            .nav-links a {
+                margin: 0 8px;
+            }
+            .top-bar {
+                flex-direction: column;
+                align-items: center;
+                gap: 5px;
+            }
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <span class="shipping-text"><i class="fa-solid fa-box"></i> Free Shipping on orders above ₹999</span>
+        <div class="top-contact">
+            <span><i class="fa-solid fa-phone"></i> +91 98765 43210</span>
+            <span><i class="fa-solid fa-envelope"></i> hello@gifthandmade.com</span>
+        </div>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">
+            <h2>Handmade ♡</h2>
+            <p>GIFT HAMPERS</p>
+        </div>
+        <nav class="nav-links">
+            <a href="#" class="active">Home</a>
+            <a href="#">Shop</a>
+            <a href="#">About Us</a>
+            <a href="#">Custom Hampers</a>
+            <a href="#">Contact Us</a>
+        </nav>
+        <div class="nav-icons">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <i class="fa-solid fa-user"></i>
+            <div class="cart-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="serif-title">Thoughtful Gifts,<br>Handmade With Love</h1>
+            <p>Beautifully curated hampers for every special moment.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">Shop Now</a>
+                <a href="#" class="btn btn-secondary">Customize Your Hamper</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=1000" alt="Gift Hamper">
+        </div>
+    </section>
+
+    <section class="section-container">
+        <h2 class="section-title">♡ Shop By Occasion ♡</h2>
+        <div class="occasion-grid">
+            <div class="occasion-item">
+                <div class="circle-img">
+                    <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?q=80&w=300" alt="Birthday">
+                </div>
+                <h3>Birthday Hampers 🎁</h3>
+            </div>
+            <div class="occasion-item">
+                <div class="circle-img">
+                    <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=300" alt="Anniversary">
+                </div>
+                <h3>Anniversary Gifts 💕</h3>
+            </div>
+            <div class="occasion-item">
+                <div class="circle-img">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=300" alt="Festival">
+                </div>
+                <h3>Festival Hampers ✨</h3>
+            </div>
+            <div class="occasion-item">
+                <div class="circle-img">
+                    <img src="https://images.unsplash.com/photo-1481391319762-47dff72954d4?q=80&w=300" alt="Personalized">
+                </div>
+                <h3>Personalized Gifts 🌸</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-container featured-section">
+        <h2 class="section-title">Our Featured Hampers</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=400" alt="Blush Pink Hamper">
+                <div class="product-info">
+                    <h3>Blush Pink Hampers</h3>
+                    <p class="price">₹1,299</p>
+                    <button class="add-to-cart-btn"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1607344645866-009c320c5ab8?q=80&w=400" alt="Self Care Hamper">
+                <div class="product-info">
+                    <h3>Self Care Hamper</h3>
+                    <p class="price">₹1,499</p>
+                    <button class="add-to-cart-btn"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1575549594211-186995a04b16?q=80&w=400" alt="Delightful Chocolate Hamper">
+                <div class="product-info">
+                    <h3>Delightful Chocolate Hamper</h3>
+                    <p class="price">₹1,199</p>
+                    <button class="add-to-cart-btn"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1512909006721-3d6018887383?q=80&w=400" alt="The Man's Hamper">
+                <div class="product-info">
+                    <h3>The Man's Hamper</h3>
+                    <p class="price">₹1,399</p>
+                    <button class="add-to-cart-btn"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?q=80&w=600" alt="Handmade Craft">
+        </div>
+        <div class="about-content">
+            <h2 class="about-title">About Us <br><span>♡</span></h2>
+            <p>At Handmade Gift Hampers, each piece is crafted with love, care and attention to detail. We believe every gift tells a story and we are here to make your moments even more special.</p>
+            <a href="#" class="read-more-btn">Read More About Us</a>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Handmade With Love</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-award"></i>
+                    <span>Premium Quality</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-gift"></i>
+                    <span>Customizable Hampers</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-truck"></i>
+                    <span>Safe & Fast Delivery</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col brand-col">
+                <h2>Handmade ♡</h2>
+                <p class="sub-logo">GIFT HAMPERS</p>
+                <p class="footer-desc">Making every occasion memorable with beautifully handcrafted gift hampers.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Shop</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Custom Hampers</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="#">My Account</a></li>
+                    <li><a href="#">Orders</a></li>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                    <li><a href="#">Returns & Refunds</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fa-solid fa-envelope"></i> hello@gifthandmade.com</p>
+                <p><i class="fa-solid fa-location-dot"></i> Mumbai, Maharashtra, India</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Handmade Gift Hampers. All Rights Reserved.</p>
+            <p>Designed with <i class="fa-solid fa-heart" style="color: #d37575;"></i></p>
+        </div>
+    </footer>
+
+</body>
+</html>
